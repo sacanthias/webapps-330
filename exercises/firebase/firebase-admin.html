@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<title>Firebase Admin</title>
+</head>
+<body>
+<h1>High Scores</h1>
+<ul id="scoresList"><li>No data yet!</li></ul>
+
+<script type="module">
+    /* #1 - The Firebase setup code goes here  - both imports, `firebaseConfig` and `app` */
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getDatabase, ref, set, push, onValue } from  "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+    // TODO: Add SDKs for Firebase products that you want to use
+    // https://firebase.google.com/docs/web/setup#available-libraries
+
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyDNG_HPTA1nNBwMSvjxJkU3jzG7sAjhN2Y",
+        authDomain: "high-scores-a66ba.firebaseapp.com",
+        projectId: "high-scores-a66ba",
+        storageBucket: "high-scores-a66ba.firebasestorage.app",
+        messagingSenderId: "450458768292",
+        appId: "1:450458768292:web:cfda15446313ffcfe12731"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+
+    console.log(app); // make sure firebase is loaded
+
+    const dataList = document.querySelector("#scoresList");
+
+    // #2 NEW STUFF
+    const db = getDatabase();
+    const scoresRef = ref(db, 'scores2');
+
+    const scoresChanged = (snapshot) => {
+    snapshot.forEach(score => {
+        const childKey = score.key;
+        const childData = score.val();
+        console.log(childKey,childData);
+        dataList.innerHTML += 
+            `<li>${childData.userId} - ${childData.game} - ${childData.score}</li>`;
+    });
+    }
+
+    onValue(scoresRef,scoresChanged);
+	
+</script>
+</body>
+</html>
