@@ -37,17 +37,28 @@
     const scoresRef = ref(db, 'scores2');
 
     const scoresChanged = (snapshot) => {
-    snapshot.forEach(score => {
-        const childKey = score.key;
-        const childData = score.val();
-        console.log(childKey,childData);
-        dataList.innerHTML += 
-            `<li>${childData.userId} - ${childData.game} - ${childData.score}</li>`;
-    });
+        dataList.innerHTML = "";    // clears whatever is currently in datalist
+        snapshot.forEach(score => {
+            const childKey = score.key;
+            const childData = score.val();
+            console.log(childKey,childData);
+            dataList.innerHTML += 
+                `<li>${childData.userId} - ${childData.game} - ${childData.score}</li>`;
+        });
     }
 
     onValue(scoresRef,scoresChanged);
 	
+    //listening for one specific change
+    // const madmaxChanged = (data) => {
+    // let obj = data.val();
+    //     console.log("scores2/ - madmaxChanged", obj);
+    //     console.log("game = ", obj.game);
+    //     console.log("score = ", obj.score);
+    // };
+
+    // const scoresRef2 = ref(db, 'scores2/MADMAX');
+    // onValue(scoresRef2,madmaxChanged);
 </script>
 </body>
 </html>

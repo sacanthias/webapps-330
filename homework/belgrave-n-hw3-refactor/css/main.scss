@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fugaz+One&family=Tsukimi+Rounded&display=swap');
+
+// variables
+    // colors
+    $body-bg: #FFF2EF;
+    $text: #5D688A;
+    $orange: #FFC29B;
+    $pink: #F7A5A5;
+    // fonts
+    $header: "'Bagel Fat One', cursive";
+    $subhead: "'Fugaz One', sans-serif";
+    $body: "'Tsukimi Rounded', sans-serif";
+
+@use "bulma/sass" with (
+    $family-primary: $body,
+    // $grey-dark: $brown,
+    // $grey-light: $beige-light,
+    $primary: $pink,
+    $link: $orange,
+    $control-border-width: 2px,
+    $input-shadow: none
+);
