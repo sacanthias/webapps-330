@@ -1,6 +1,6 @@
 // TODO: clean this up majorly
-import * as app from './app.js';
-import * as btn from './button-functions.js'
+import * as app from './api-helpers.js';
+import * as btn from './storage.js'
 
 const apiPath = "https://api.tenrai.org/v1";
 const prefix = "nob6010";
@@ -9,10 +9,6 @@ const searchKey = prefix + "search";
 const searchTerm = localStorage.getItem(searchKey);
 const userSaved = localStorage.getItem(listKey);
 
-let sfw;
-let limit;
-let anime;
-let manga;
 let userList = new Array();
 let saveButtons = [];
 let callResult;

@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "build-bulma": "sass --load-path=node_modules main.scss main.css",
+    "build-bulma": "sass --load-path=node_modules css/main.scss css/main.css",
     "start": "npm run build-bulma -- --watch"
   },
   "dependencies": {
