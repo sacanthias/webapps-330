@@ -13,11 +13,10 @@
     <!-- logo -->
     <div class="navbar-brand">
       <a class="navbar-item">
-        <i class="fa fa-solid fa-hotdog"></i>
+        <i class="fa fa-solid fa-camera-retro"></i>
       </a>
       
       <a class="navbar-burger" id="burger">
-        <span></span>
         <span></span>
         <span></span>
       </a>
@@ -26,19 +25,11 @@
     <div class="navbar-menu" id="nav-links">
       <div class="navbar-start">
         <a class="navbar-item" href="index.html">
-          Home
-        </a>
-
-        <a class="navbar-item is-hoverable" href="app.html">
           App
         </a>
 
-        <a class="navbar-item is-hoverable" href="favorites.html">
-          Favorites
-        </a>
-
-        <a class="navbar-item is-hoverable" href="documentation.html">
-          Documentation
+        <a class="navbar-item is-active" href="about.html">
+          About
         </a>
       </div> <!-- end navbar-start -->
     </div>
@@ -47,21 +38,32 @@
   <!-- columns -->
   <div class="columns is-vcentered">
     <div class="column">  
-      <div class="hero is-large is-primary p-2">
-        <div class="hero-head">
-          <p class="title">
-            Hotdog Finder
-          </p>
-          <p class="subtitle">
-            Your first stop for hotdogs!
-          </p>
-          <img class="p-3" style="float:right;width:50%" src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Hotdog_-_Evan_Swigart.jpg" alt="dog">
+      <div class="hero is-fullheight is-primary p-2">
+        <div class="hero-body">
+          <div class="fixed-grid has-2-cols-desktop" style="width:100%">
+            <div class="grid">
+              <div>
+                <p class="title mb-5">
+                  About the Animanga Index
+                </p>
+                <p class="subtitle">
+                  It's like MyAnimeList... but it's not!
+                </p>
+
+                <p class="body">
+                  The Animanga Index is a web tool developed in React and styled with Bulma that utilizes the unofficial MyAnimeList API, <a href="https://api.tenrai.org">Tenrai</a> to retrieve manga, anime, OVAs, light novels, and other media from MAL. 
+                </p>
+              </div>
+
+              <img class="p-3" src="images/app_screen.jpg" alt="app screenshot">
+            </div>
+          </div>
         </div>
-        <div class="hero-footer">Contact: ace.coder@rit.edu</div>
+        <div class="hero-footer">Contact: nob6010@rit.edu</div>
       </div>
     </div>
   </div>
 
-  <script src="index.js"></script>
+  <script src="src/menu.js"></script>
 </body>
 </html>

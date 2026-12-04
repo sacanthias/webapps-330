@@ -1,63 +1,81 @@
 import { useEffect, useState } from 'react'
-import { searchClicked } from './api-helpers.js'
-import { Header } from './Header.jsx';
-import { readLocal, writeLocal } from './storage.js';
+import { searchClicked, populate } from './api-helpers.js'
+import { writeLocal } from './storage.js';
 import '../css/main.css'
 
-
-
-function App() {
-  const listKey = "nob6010list";
+const  App =()=> {
   const searchKey = "nob6010search";
 
   const [query, setQuery] = useState("haikyuu");
+
   useEffect(()=>{
     writeLocal("term", query, searchKey);
   }, [query]);
 
   return (
     <>
-      <header id="header">
+      <header className='block' id="header">
         <h1>Animanga Index</h1>
       </header>
 
-      <section id="user-content">
+      <section className='block' id="user-content">
         {/* widget holder for user interactions */}
-        <div id="widget-holder">
-          <div className="widget"><input id="searchterm" type="text" size="20" onChange={e=>{
-            setQuery(e.target.value);
-          }} /></div>
-
+        <div className='fixed-grid has-2-cols' id="widget-holder">
+          
           {/* amount of results to be fetched */}
-          <div className="widget">
+          <div className="widget column">
               Display Number
-              <select id="limit">
-                  <option value="5">5</option>
-                  <option value="10" selected>10</option>
-                  <option value="15">15</option>
-                  <option value="20">20</option>
-                  <option value="25">25</option>
-              </select>
+              <div className='select is-small is-rounded m-1'>
+                <select id="limit">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="15">15</option>
+                    <option value="20">20</option>
+                    <option value="25">25</option>
+                </select>
+              </div>
           </div>
 
-          <div className="widget">
+          <div className="widget column">
               <p><input type="radio" name="media-group" id="media-anime" defaultChecked="false" /> Anime only</p>
               <p><input type="radio" name="media-group" id="media-manga" defaultChecked="true" /> Manga only</p>
               <p><input type="checkbox" name="media-group" id="media-sfw" defaultChecked="true" /> Filter out NSFW</p>
           </div>
 
-          <div className="widget">
-              <button className="button" type="button" id="search" onClick={()=>searchClicked(query)}>GO!</button>
+          <div className="widget column">
+            <input className='input is-rounded' id="searchterm" type="text" size="20" placeholder='Search!' autoFocus useState onChange={e=>{
+            setQuery(e.target.value);
+            }} />
+          </div>
+
+          <div className="widget column">
+              <button className="button is-primary" type="button" id="search" onClick={()=>searchClicked(query)}>GO!</button>
               <p id="resultText"></p>
-              <button type="button" id="view-list">View List</button>
           </div>
         </div>
       </section>
 
-      <section id="generated"> {/* populates home page on load */}
+      <section className='block' id="generated" onLoad={populate()}> {/* populates home page on load */}
+        <div className="load-home block">
+            <h2 className='block'>Currently Airing</h2>
+            <div className='grid is-col-min-7' id="seasonal"></div>
+        </div>
+
+        <div className="load-home block">
+            <h2 className='block'>Top Ranked Anime</h2>
+            <div className='grid is-col-min-7' id="top-anime"></div>
+        </div>
+
+        <div className="load-home block">
+            <h2 className='block'>Top Ranked Manga</h2>
+            <div className='grid is-col-min-7' id="top-manga"></div>
+        </div>
+
         <div id="search-results">
-            <h2 id="result-title"></h2>
-            <div className="fixed-grid" id="search-grid"></div>
+            <h2 className='block' id="result-title"></h2>
+            <div className='fixed-grid has-5-cols-desktop has-2-cols-mobile has-3-cols-tablet'>
+              <div className="grid" id="search-grid"></div>
+            </div>
         </div>
       </section>
     </>

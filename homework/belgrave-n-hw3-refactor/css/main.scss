@@ -14,8 +14,9 @@
     $family-primary: $body,
     // $grey-dark: $brown,
     // $grey-light: $beige-light,
-    $primary: $pink,
-    $link: $orange,
+    $primary: $orange,
+    $warning: $pink,
+    $link: $purple,
     $control-border-width: 2px,
     $input-shadow: none
 );
@@ -24,16 +25,19 @@
 
 body{
     background-color: $body-bg;
-    color: $blue;
-    padding: 50px;
+    color: $blue !important;
     font-family: $body;
     margin: 0;
 }
 
-#root{
-    width: auto;
-    min-width: none;
+#root, #nav{
+    width: 100%;
     display: block;
+}
+
+#root{
+    padding:50px;
+    border:none;
 }
 
 header{
@@ -44,6 +48,7 @@ header{
 
 header h1{
     font-family: $header;
+    color: $blue;
     padding: 75px;
     text-align: center;
     background: $body-bg;
@@ -52,6 +57,7 @@ header h1{
 }
 
 h2{
+    color:$blue;
     font-family: $subhead;
     font-size: 2.5rem;
     text-decoration: 4px underline $pink;
@@ -67,74 +73,44 @@ h2{
         padding: 10px  20px
     }
 
-    button{
-        /* From Uiverse.io by absoluteSTrange */
-        padding: 17px 30px;
-        border-radius: 10px;
-        border: 0;
-        background-color: $pink;
-        letter-spacing: 1.5px;
-        font-size: 15px;
-        transition: all 0.3s ease;
-        box-shadow: #B95E82 0px 10px 0px 0px;
-        color: #672f45;
-        cursor: pointer;
+    // button{
+    //     /* From Uiverse.io by absoluteSTrange */
+    //     padding: 17px 30px;
+    //     border-radius: 10px;
+    //     border: 0;
+    //     background-color: $pink;
+    //     letter-spacing: 1.5px;
+    //     font-size: 15px;
+    //     transition: all 0.3s ease;
+    //     box-shadow: #B95E82 0px 10px 0px 0px;
+    //     color: #672f45;
+    //     cursor: pointer;
+    //     font-family: $subhead;
+
+    //     :hover {
+    //         box-shadow: #B95E82 0px 7px 0px 0px;
+    //     }
+
+    //     :active {
+    //         background-color: $pink;
+    //         /*50, 168, 80*/
+    //         box-shadow: #B95E82 0px 0px 0px 0px;
+    //         transform: translateY(5px);
+    //         transition: 200ms;
+    //     }
+    // }
+}
+
+.hero{
+    .title{
+        font-family: $header;
+    }
+    .subtitle{
         font-family: $subhead;
-
-        :hover {
-            box-shadow: #B95E82 0px 7px 0px 0px;
-        }
-
-        :active {
-            background-color: $pink;
-            /*50, 168, 80*/
-            box-shadow: #B95E82 0px 0px 0px 0px;
-            transform: translateY(5px);
-            transition: 200ms;
-        }
     }
-}
-
-
-#content .load-home{
-    margin-bottom: 40px;
-}
-
-#content .load-home > div, #searchGrid{
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-}
-
-#content .load-home > div > div, #searchGrid > div{
-    padding:0 20px 0 0;
-    text-align: center;
-}
-
-#content > div:not(#widgetHolder) > div img, #searchGrid > div img{
-    width:100%;
-    border-radius: 0.5em;
-    box-shadow: #FFC29B 5px 5px;
-    transition: box-shadow 0.3s ease;
-}
-
-#content > div:not(#widgetHolder) > div img:hover, #searchGrid > div img:hover{
-    box-shadow: 10px 10px
-}
-
-.results{
-    margin-left: 1em;
-    margin-bottom: 1em;
-    padding:1em;
-
-    img{
-        width: 100%;
-        margin-bottom: 0.5rem;
+    .body{
+        font-family: $body;
     }
-}
-
-.load-home span, .load-home button{
-    display: block;
-    margin: 0.25em auto;
 }
 
 a{

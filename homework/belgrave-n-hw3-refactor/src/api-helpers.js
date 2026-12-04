@@ -1,5 +1,4 @@
 const apiPath = "https://api.tenrai.org/v1";
-let saveButtons = [];
 
 const searchClicked = (term) =>{
     // goes through the widgets to create a valid url to search by
@@ -65,8 +64,21 @@ const searchClicked = (term) =>{
     
     console.log(searchURL);
     getData(searchURL, "#search-grid", "results");
-    saveButtons = document.querySelectorAll("button.save");
     document.querySelector("#result-title").innerHTML = "Results for '" + term + "'";
+}
+
+const populate = () =>{
+    // seasonal anime
+    let seasonalURL = apiPath + "/seasons/now?limit=7";
+    getData(seasonalURL, "#seasonal", "aniseason");
+
+    // top manga
+    let topMangaURL = apiPath + "/top/manga?limit=7";
+    getData(topMangaURL, "#top-manga", "mantop")
+
+    // top anime
+    let topAnimeURL = apiPath + "/top/anime?limit=7";
+    getData(topAnimeURL, "#top-anime", "anitop");
 }
 
 // displays the data
@@ -79,10 +91,9 @@ const dataDisplay = (callResult, containerID, classN) =>{
             let image = result.images.jpg.image_url;
             if(!image) image = "images/no-image-found.png";
 
-            let line = `<div class='${classN} card'><img src='${image}' />`;
-            line += `<span><a target ='_blank' href='${result.url}'>${result.title}</a>
-                <br>Rating: ${result.score}</span>
-                <button type='button' class='save' data-name='${result.title}' data-image='${image}' data-rating='${result.score}' data-url='${result.url}'>Save</button>
+            let line = `<div class='${classN} card'><div class="card-image"><img src='${image}' /></div>`;
+            line += `<div class="card-content"><a target ='_blank' href='${result.url}'>${result.title}</a>
+                <p>Rating: ${result.score}<p></div>
                 </div>`;
 
             bigString += line;
@@ -130,4 +141,4 @@ const getData = (url, containerID, classN) =>{
     xhr.send();
 }
 
-export {getData, searchClicked}
+export {populate, searchClicked}
