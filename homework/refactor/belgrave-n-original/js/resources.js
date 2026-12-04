@@ -1,5 +1,7 @@
 // functions n stuff
-const getData = (url) =>{
+
+
+function getData(url){
     // 1 - create a new XHR object
     let xhr = new XMLHttpRequest();
 
@@ -14,7 +16,7 @@ const getData = (url) =>{
     xhr.send();
 }
 
-const homeLoaded = (id, classN) => {
+function homeLoaded(id, classN){
     let xhr = this;
     console.log(xhr.responseText);
 
@@ -55,7 +57,7 @@ const homeLoaded = (id, classN) => {
 
 
 
-const searchLoaded = () =>{
+function searchLoaded(){
     let xhr = this;
 
     console.log(xhr.responseText);

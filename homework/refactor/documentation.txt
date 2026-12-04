@@ -1,0 +1,3 @@
+Homework 3 - Web App Refactor
+
+In this assignment, I have chosen to use React with ES6. I set up a Vite project and used React to rebuild the app. The largest changes I made involved taking the original HTML of the web app and completely refactoring it into React, while linking button functions and implementing Bulma styling. It was also edited to be responsive and mobile-friendly.
