@@ -7,7 +7,11 @@ const lnglatNYS = [-75.71615970715911, 43.025810763917775];
 const lnglatUSA = [-98.5696, 39.8282];
 
 let geojson;
-let favoriteIds = ["p20","p79","p180","p43"];
+let favoriteIds = [];
+let currentParkId;
+
+let favoriteBtn;
+let removeBtn;
 
 // helper functions
 const getFeatureById = (ID) =>{
@@ -40,6 +44,11 @@ const createFavoriteElement = (id) =>{
 	return a;
 }
 
+// checks if the current id is favorited
+const isFavorited = (id) => {
+	return favoriteIds.includes(id);
+}
+
 // II. Functions
 const setupUI = () => {
 	// NYS Zoom 5.2
@@ -63,12 +72,45 @@ const setupUI = () => {
 		map.flyTo(lnglatUSA);
 	}
 
+	// favorite button
+	favoriteBtn = document.querySelector("#btn-favorite");
+	document.querySelector("#btn-favorite").onclick = (e) =>{
+		if(!favoriteIds.includes(currentParkId)){
+			favoriteIds.push(currentParkId);
+			console.log("favorites: " + favoriteIds);
+		};
+
+		removeBtn.disabled = e.target.disabled;
+		e.target.disabled = !e.target.disabled;
+
+		refreshFavorites();
+	}
+	favoriteBtn.style.display = "none";
+	favoriteBtn.disabled = false;
+
+	// unfavorite button
+	removeBtn = document.querySelector("#btn-remove");
+	document.querySelector("#btn-remove").onclick = (e) =>{
+		if(favoriteIds.includes(currentParkId)){
+			favoriteIds.pop(currentParkId);
+			console.log(`removed ${currentParkId} from favorites. current favorites: ${favoriteIds}`);
+		}
+
+		favoriteBtn.disabled = e.target.disabled;
+		e.target.disabled = !e.target.disabled;
+
+		refreshFavorites();
+	}
+	removeBtn.style.display = "none";
+	removeBtn.disabled = true;
+
 	refreshFavorites();
 }
 
 // 
 const showFeatureDetails = (id) => {
 	console.log(`showFeatureDetails - id=${id}`);
+	currentParkId = id;
 
 	const feature = getFeatureById(id);
 
@@ -84,6 +126,19 @@ const showFeatureDetails = (id) => {
 			<li><b>Website:</b> <a href="${feature.properties.url}">${feature.properties.url}</a></li>
 		</ul>
 	`;
+
+	favoriteBtn.style.display = "inline-block";
+	removeBtn.style.display = "inline-block";
+
+	if(isFavorited(id)){
+		favoriteBtn.disabled = true;
+		removeBtn.disabled = false;
+	}
+	else{
+		favoriteBtn.disabled = false;
+		removeBtn.disabled = true;
+	}
+
 
 	// extended info right box
 	document.querySelector("#details-3").innerHTML = `${feature.properties.description}`;
