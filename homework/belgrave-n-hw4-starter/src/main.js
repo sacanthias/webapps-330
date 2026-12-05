@@ -1,13 +1,15 @@
 import * as map from "./map.js";
 import * as ajax from "./ajax.js";
+import * as storage from './storage.js';
 
 // I. Variables & constants
 // NB - it's easy to get [longitude,latitude] coordinates with this tool: http://geojson.io/
 const lnglatNYS = [-75.71615970715911, 43.025810763917775];
 const lnglatUSA = [-98.5696, 39.8282];
 
+
 let geojson;
-let favoriteIds = [];
+let favoriteIds;
 let currentParkId;
 
 let favoriteBtn;
@@ -46,7 +48,10 @@ const createFavoriteElement = (id) =>{
 
 // checks if the current id is favorited
 const isFavorited = (id) => {
-	return favoriteIds.includes(id);
+	if(favoriteIds.length > 0){
+		return favoriteIds.includes(id);
+	}
+	return false;
 }
 
 // II. Functions
@@ -78,6 +83,7 @@ const setupUI = () => {
 		if(!favoriteIds.includes(currentParkId)){
 			favoriteIds.push(currentParkId);
 			console.log("favorites: " + favoriteIds);
+			storage.write("favorites", favoriteIds);
 		};
 
 		removeBtn.disabled = e.target.disabled;
@@ -94,6 +100,7 @@ const setupUI = () => {
 		if(favoriteIds.includes(currentParkId)){
 			favoriteIds.pop(currentParkId);
 			console.log(`removed ${currentParkId} from favorites. current favorites: ${favoriteIds}`);
+			storage.write("favorites", favoriteIds);
 		}
 
 		favoriteBtn.disabled = e.target.disabled;
@@ -104,10 +111,12 @@ const setupUI = () => {
 	removeBtn.style.display = "none";
 	removeBtn.disabled = true;
 
-	refreshFavorites();
+	//refreshFavorites();
+	loadFavorites();
 }
 
-// 
+// shows the details of a pin when the user clicks on it in the map
+// or in favorites
 const showFeatureDetails = (id) => {
 	console.log(`showFeatureDetails - id=${id}`);
 	currentParkId = id;
@@ -143,6 +152,18 @@ const showFeatureDetails = (id) => {
 	// extended info right box
 	document.querySelector("#details-3").innerHTML = `${feature.properties.description}`;
 };
+
+// loads favorites from local storage 
+const loadFavorites = () =>{
+	if(Array.isArray(storage.read("favorites"))){
+		favoriteIds = storage.read("favorites");
+		refreshFavorites();
+	}
+	else{
+		favoriteIds = [];
+		storage.write("favorites", favoriteIds);
+	}
+}
 
 const refreshFavorites = () =>{
 	const favoritesContainer = document.querySelector("#favorites-list");
