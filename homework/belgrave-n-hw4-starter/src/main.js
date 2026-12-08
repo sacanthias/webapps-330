@@ -1,6 +1,7 @@
 import * as map from "./map.js";
 import * as ajax from "./ajax.js";
 import * as storage from './storage.js';
+import { writeFavData } from "./park-viewer.js";
 
 // I. Variables & constants
 // NB - it's easy to get [longitude,latitude] coordinates with this tool: http://geojson.io/
@@ -84,6 +85,7 @@ const setupUI = () => {
 			favoriteIds.push(currentParkId);
 			console.log("favorites: " + favoriteIds);
 			storage.write("favorites", favoriteIds);
+			writeFavData(currentParkId, false);
 		};
 
 		removeBtn.disabled = e.target.disabled;
@@ -101,6 +103,7 @@ const setupUI = () => {
 			favoriteIds.pop(currentParkId);
 			console.log(`removed ${currentParkId} from favorites. current favorites: ${favoriteIds}`);
 			storage.write("favorites", favoriteIds);
+			writeFavData(currentParkId, true);
 		}
 
 		favoriteBtn.disabled = e.target.disabled;

@@ -8,6 +8,7 @@
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 	<link rel="stylesheet" type="text/css" href="styles/default-styles.css">
+  <script type="module" src="src/park-viewer.js"></script>
 </head>
 <body>
     <!-- header -->
@@ -24,13 +25,13 @@
     <div class="box is-narrow">
       <form class="field columns is-vcentered">
         <label class="column is-narrow  mr-2">Park ID</label>
-        <div class="control column is-one-third mr-2"><input id="searchInput" class="input" type="query" placeholder="Park ID number; eg., 123"></div>
+        <div class="control column is-one-third mr-2"><input id="search-input" class="input" type="query" placeholder="Park ID number; eg., 123"></div>
 
-        <button id="btn-search" class="button is-warning column is-narrow mr-2">Send Update to Server!</button>
+        <button id="btn-submit" class="button is-warning column is-narrow mr-2">Send Update to Server!</button>
 
         <div class="column is-narrow">
           <label>Decrement?</label>
-          <input id="isDecremented" type="checkbox">
+          <input id="is-decremented" type="checkbox">
         </div>
       </form>
     </div>
