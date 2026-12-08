@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NY State Parks - Favorite Parks Viewer</title>
+    <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=yes">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+	<link rel="stylesheet" type="text/css" href="styles/default-styles.css">
+</head>
+<body>
+    <!-- header -->
+    <header class="hero is-small is-info is-bold p-2">
+    <div class="hero-body">
+      <div class="container">
+        <h1 class="title">NY State Parks - Favorite Parks, Ranked!</h1>
+        <h2 class="subtitle">See the most popular parks!</h2>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="debug">
+    <div class="box is-narrow">
+      <form class="field columns is-vcentered">
+        <label class="column is-narrow  mr-2">Park ID</label>
+        <div class="control column is-one-third mr-2"><input id="searchInput" class="input" type="query" placeholder="Park ID number; eg., 123"></div>
+
+        <button id="btn-search" class="button is-warning column is-narrow mr-2">Send Update to Server!</button>
+
+        <div class="column is-narrow">
+          <label>Decrement?</label>
+          <input id="isDecremented" type="checkbox">
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div id="viewParks" class="grid is-col-min-9"></div>
+  </section>
+
+  <div class="footer has-background-info has-text-centered has-text-light p-1">&copy; 2026 Nao Belgrave</div>
+</body>
+</html>
