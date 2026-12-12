@@ -23,11 +23,18 @@
 
   <section class="section" id="debug">
     <div class="box is-narrow">
+      
       <form class="field columns is-vcentered">
-        <label class="column is-narrow  mr-2">Park ID</label>
-        <div class="control column is-one-third mr-2"><input id="search-input" class="input" type="query" placeholder="Park ID number; eg., 123"></div>
+        <label class="column is-narrow  mr-2">Park Selector</label>
 
-        <button id="btn-submit" class="button is-warning column is-narrow mr-2">Send Update to Server!</button>
+        <div class="control column is-one-third mr-2">
+          <!-- <input id="search-input" class="input" type="query" placeholder="Park ID number; eg., 123"> -->
+
+          <select class="dropdown" id="park-selector" required></select>
+          
+        </div>
+
+        <button id="btn-submit" class="button is-warning column is-narrow mr-2">Send Likes!</button>
 
         <div class="column is-narrow">
           <label>Decrement?</label>
@@ -38,7 +45,7 @@
   </section>
 
   <section class="section">
-    <div id="viewParks" class="grid is-col-min-9"></div>
+    <div class="grid is-col-min-9 is-gap-4" id="view-parks"></div>
   </section>
 
   <div class="footer has-background-info has-text-centered has-text-light p-1">&copy; 2026 Nao Belgrave</div>

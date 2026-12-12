@@ -28,12 +28,6 @@ const read = (key) => {
   return json[key];
 }
 
-const remove = (key, value) =>{
-    const json = loadJSONFromLocalStorage();
-    json[key].pop(value);
-
-}
-
 const clear = () =>{
     localStorage.clear(key);
 }
